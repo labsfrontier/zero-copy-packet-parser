@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/emblem.jpg" alt="ZERO-COPY PACKET PARSER — by LIMITLESS (Barbu Mario-Mihael)" width="100%" />
+</p>
+
 # zero-copy-packet-parser
 
 **Author:** LIMITLESS (Barbu Mario-Mihael)
