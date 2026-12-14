@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+
+jobs:
+  check-test-bench:
+    name: Format, Lint, no_std, Tests, Benchmarks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo registry and build artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting (core crate)
+        run: cargo fmt --all -- --check
+
+      - name: Check formatting (Criterion benchmark crate)
+        run: cargo fmt --manifest-path benches-criterion/Cargo.toml --all -- --check
+
+      - name: Verify strict no_std build
+        run: cargo check --no-default-features
+
+      - name: Run Clippy on all targets
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Run unit, integration, and zero-allocation proof tests
+        run: cargo test
+
+      - name: Run release throughput benchmark harness
+        run: cargo run --release --example throughput_bench
+
+      - name: Lint and compile Criterion benchmarks
+        run: |
+          cargo clippy --manifest-path benches-criterion/Cargo.toml --all-targets -- -D warnings
+          cargo bench --manifest-path benches-criterion/Cargo.toml --no-run

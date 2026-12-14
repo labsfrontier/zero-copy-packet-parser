@@ -1,0 +1,27 @@
+[package]
+name = "zero-copy-packet-parser-benches"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.83"
+authors = ["LIMITLESS (Barbu Mario-Mihael)"]
+license-file = "../LICENSE"
+publish = false
+
+[workspace]
+
+[dependencies]
+zero-copy-packet-parser = { path = ".." }
+
+[dev-dependencies]
+criterion = "0.5"
+
+[[bench]]
+name = "packet_bench"
+harness = false
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"

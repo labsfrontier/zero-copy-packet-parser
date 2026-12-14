@@ -1,0 +1,28 @@
+[package]
+name = "zero-copy-packet-parser"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.83"
+authors = ["LIMITLESS (Barbu Mario-Mihael)"]
+license-file = "LICENSE"
+publish = false
+description = "Strict no_std zero-copy binary packet parser, validator, stream framer, and routing engine"
+keywords = ["no_std", "zero-copy", "parser", "networking", "packet"]
+categories = ["no-std", "parsing", "network-programming"]
+
+[features]
+default = []
+
+[dependencies]
+crc = "3.4"
+thiserror = { version = "2.0", default-features = false }
+
+[lints.rust]
+missing_docs = "warn"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
